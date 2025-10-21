@@ -1,0 +1,52 @@
+<div class="max-w-3xl mx-auto py-10 px-4 sm:px-6 lg:px-8">
+  <div class="bg-white p-6 md:p-8 rounded-xl shadow-lg border border-gray-200">
+    <h1 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-4">Create a New Post</h1>
+
+    <%#
+      ===================================================================
+      form_with uses the 'posts_path' helper (which points to home#create)
+      and automatically handles the POST method and security tokens.
+      ===================================================================
+    %>
+    <%= form_with(url: posts_path, method: :post, class: "space-y-6", local: true) do |form| %>
+
+      <!-- Post Title Field -->
+      <div>
+        <%= form.label :title, "Title", class: "block text-sm font-medium text-gray-700 mb-1" %>
+        <%= form.text_field :title, 
+            name: "post[title]",
+            placeholder: "Enter a title for your post", 
+            required: true, 
+            class: "mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 focus:border-blue-500 focus:ring-blue-500 transition duration-150" %>
+      </div>
+
+      <!-- Community Selection Field -->
+      <div>
+        <%= form.label :community, "Community", class: "block text-sm font-medium text-gray-700 mb-1" %>
+        <%= form.text_field :community, 
+            name: "post[community]",
+            placeholder: "e.g., Programming, Humor, Food", 
+            required: true, 
+            class: "mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 focus:border-blue-500 focus:ring-blue-500 transition duration-150" %>
+      </div>
+
+      <!-- Content Field -->
+      <div>
+        <%= form.label :content, "Content", class: "block text-sm font-medium text-gray-700 mb-1" %>
+        <%= form.text_area :content, 
+            name: "post[content]",
+            rows: 6, 
+            placeholder: "Write your post content here...", 
+            required: true, 
+            class: "mt-1 block w-full border border-gray-300 rounded-lg shadow-sm p-3 focus:border-blue-500 focus:ring-blue-500 transition duration-150 resize-none" %>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="pt-4">
+        <%= form.submit "Create Post", 
+            class: "w-full cursor-pointer inline-flex justify-center py-3 px-6 border border-transparent rounded-lg shadow-lg text-lg font-medium text-white bg-blue-600 hover:bg-blue-700 transition duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" %>
+      </div>
+    <% end %>
+
+  </div>
+</div>

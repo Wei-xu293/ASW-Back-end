@@ -5,6 +5,16 @@ Rails.application.routes.draw do
   # Can be used by load balancers and uptime monitors to verify that the app is live.
   get "up" => "rails/health#show", as: :rails_health_check
 
+  get "posts/new", to: "home#new", as: :new_post
+
+  post "posts", to: "home#create", as: :posts
+
+  # This line sets the root URL (e.g., http://localhost:3000/)
+  # to be handled by the 'index' method within the 'Hello' controller.
+  # root "hello#index"
+
+  root "home#index"
+
   # Render dynamic PWA files from app/views/pwa/* (remember to link manifest in application.html.erb)
   # get "manifest" => "rails/pwa#manifest", as: :pwa_manifest
   # get "service-worker" => "rails/pwa#service_worker", as: :pwa_service_worker
