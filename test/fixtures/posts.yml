@@ -1,0 +1,17 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  title: MyString
+  community: MyString
+  content: MyText
+  score: 1
+  comments_count: 1
+  author: MyString
+
+two:
+  title: MyString
+  community: MyString
+  content: MyText
+  score: 1
+  comments_count: 1
+  author: MyString
